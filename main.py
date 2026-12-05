@@ -3,6 +3,7 @@ from fastapi.responses import RedirectResponse
 from database.database import Base, engine
 
 from routers import (
+    auth,
     actions,
     commodity,
     simulation,
@@ -27,6 +28,7 @@ def reroute():
     return RedirectResponse(url="/docs", status_code=303)
 
 
+app.include_router(auth.router)
 app.include_router(actions.router)
 app.include_router(admin.router)
 app.include_router(socialClass.router)

@@ -14,6 +14,13 @@ from sqlalchemy.exc import NoResultFound
 Industry_stock = typing.NewType("Industry_stock", None)
 Class_stock = typing.NewType("Class_stock", None)
 
+import secrets
+from passlib.context import CryptContext
+from sqlalchemy.orm import Session
+
+# Configure passlib to handle secure bcrypt hashing
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
 
 class Simulation(Base):
     """
@@ -80,11 +87,16 @@ class User(Base):
     __tablename__ = "users"
 
     username = Column(String, nullable=False, primary_key=True)
-    password = Column(String)
+    password = Column(String)  # This will store the secure bcrypt hash string
     current_simulation_id = Column(Integer, nullable=False, default=0)
-    api_key = Column(String)
-    is_locked = Column(Boolean)
-    role = Column(String)
+
+    # Automatically generates a random 64-character token (32 bytes) on record creation
+    api_key = Column(
+        String, unique=True, index=True, default=lambda: secrets.token_hex(32)
+    )
+
+    is_locked = Column(Boolean, default=False)
+    role = Column(String, default="user")
 
     def current_simulation(self, session: Session) -> Simulation:
         """Return this user's current simulation.
@@ -101,6 +113,20 @@ class User(Base):
                 detail=f"User {self.username} has no current simulation",
             )
         return simulation
+
+    # =================================================================
+    # SECURITY SECURITY HELPERS
+    # =================================================================
+
+    def set_password(self, plain_password: str) -> None:
+        """Hashes the raw input password and assigns it to the model instance."""
+        self.password = pwd_context.hash(plain_password)
+
+    def verify_password(self, plain_password: str) -> bool:
+        """Compares a plain text password attempt against the stored bcrypt hash."""
+        if not self.password:
+            return False
+        return pwd_context.verify(plain_password, self.password)
 
 
 class Commodity(Base):
