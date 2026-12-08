@@ -74,6 +74,10 @@ def register(
     DEPRECATED: Please use the new database-driven user model signup
     available at /auth/register instead.
     """
+    raise HTTPException(
+        status_code=400,
+        detail="Call to deprecated endpoint /admin/register. Please use /auth/register instead.",
+    )
     report(1, 0, f"The user {u.username} wants to register a new user", session)
     report(1, 0, f"The new user is called {user_data.username}", session)
 

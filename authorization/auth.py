@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from models.models import User
 from database.database import get_session
 from fastapi import Security, status
+from report.report import logger
 
 """Login is handled by the client. Authorization is managed by api_keys
 which are allocated when the user registers. The api_key  in the client
@@ -24,10 +25,10 @@ def get_api_key(
     Raises HTTPException if the API key is invalid.
     """
     # Uncomment for more detailed diagnostics
-    print(f"Received request using api key {api_key_header}")
+    logger.info(f"Received request using api key {api_key_header}")
     u: User = session.query(User).where(User.api_key == api_key_header).first()
     if u is not None:
-        print(f"the user associated with this key is {u.username}")
+        logger.info(f"the user associated with this key is {u.username}")
         return u
     raise HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,

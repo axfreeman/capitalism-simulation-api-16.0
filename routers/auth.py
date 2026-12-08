@@ -1,6 +1,7 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, logger, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
+from report.report import logger
 
 # 1. IMPORT YOUR NATIVE DATABASE DEPENDENCY AND USER MODEL
 # Adjust these paths to match your actual database configuration/models
@@ -17,6 +18,7 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 class AuthPayload(BaseModel):
     username: str
+    email: str | None = None
     password: str
 
 
@@ -37,11 +39,15 @@ async def register_user(payload: AuthPayload, session: Session = Depends(get_ses
     Registers a new user from the Go front end.
     Utilises the native get_session dependency to interact with the database.
     """
+    logger.info(f"Attempting to register new user: {payload.username}")
     # 1. Check if the username is already taken using your session parameter
     existing_user = (
         session.query(User).filter(User.username == payload.username).first()
     )
     if existing_user:
+        logger.warning(
+            f"Attempted registration with taken username: {payload.username}"
+        )
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST, detail="Username is already taken."
         )
@@ -52,6 +58,7 @@ async def register_user(payload: AuthPayload, session: Session = Depends(get_ses
     )
 
     # 3. Securely hash the plain text password via Passlib
+    logger.info(f"Hashing password for new user: {payload.username}")
     new_user.set_password(payload.password)
 
     # 4. Save the record to the database via the active session context
@@ -60,9 +67,12 @@ async def register_user(payload: AuthPayload, session: Session = Depends(get_ses
         session.commit()
     except Exception as e:
         session.rollback()
+        logger.error(
+            f"Database exception occurred while registering user {payload.username}: {e}"
+        )
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Failed to create user record due to a database exception.",
+            detail=f"Failed to create user record due to a database exception: {e}",
         )
 
     return {"message": "User registered successfully", "username": new_user.username}
@@ -74,6 +84,8 @@ async def login_user(payload: AuthPayload, session: Session = Depends(get_sessio
     Verifies user credentials using the native session engine.
     Returns the hidden API Key directly back to the Go server session proxy.
     """
+
+    logger.info(f"Attempting login for user: {payload.username}")
     # 1. Search for the user record using the session parameter
     user = session.query(User).filter(User.username == payload.username).first()
 

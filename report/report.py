@@ -1,13 +1,40 @@
-from colorama import Fore 
+from colorama import Fore
 import logging
 from sqlalchemy.orm import Session
 
 from sqlalchemy import Column, Integer, String
 from database.database import Base
 
-FORMAT = "%(levelname)s:%(message)s"
-logging.basicConfig(format=FORMAT, level=logging.DEBUG)
-logger = logging.getLogger("capsim-logger")
+
+class ColoramaLevelFormatter(logging.Formatter):
+    # Directly link logging integer weights to Colorama Fore properties
+    LEVEL_COLORS = {
+        logging.DEBUG: Fore.CYAN,
+        logging.INFO: Fore.GREEN,
+        logging.WARNING: Fore.YELLOW,
+        logging.ERROR: Fore.RED,
+        logging.CRITICAL: Fore.MAGENTA,
+    }
+
+    def format(self, record):
+        # Fallback to standard color reset if level is unmapped
+        color = self.LEVEL_COLORS.get(record.levelno, Fore.RESET)
+
+        # Structure the padded layout wrapped securely in Colorama bounds
+        self._style._fmt = f"{color}%(levelname)-10s %(message)s{Fore.RESET}"
+        return super().format(record)
+
+
+# WAS...
+# FORMAT = f"{Fore.YELLOW}%(levelname)-8s %(name)s - %(message)s{Fore.RESET}"
+# logging.basicConfig(format=FORMAT, level=logging.DEBUG)
+
+handler = logging.StreamHandler()
+handler.setFormatter(ColoramaLevelFormatter())
+
+logger = logging.getLogger("capsim")
+logger.handlers = [handler]
+logger.setLevel(logging.INFO)
 logger.info("Started Logging")
 
 
@@ -31,10 +58,11 @@ class Trace(Base):
 # Logs both to the console and
 # As the simulation proceeds, create entries in the 'Trace' file which can be accesed via an endpoint
 
+
 def report(level: int, simulation_id: int, message: str, session: Session):
     """
-    Prints a message on the terminal (comment out for less verbose logging).  
-    
+    Prints a message on the terminal (comment out for less verbose logging).
+
     Exports it to the Trace database.
     If the Level of this entry is more than one level higher than the previous entry, fill the gap
     This allows clients to display the result as a foldable accordion
@@ -42,12 +70,12 @@ def report(level: int, simulation_id: int, message: str, session: Session):
     TODO however if the reporting is done correctly there should be no gaps.
     TODO thus this is more of a fault-catcher than a stable workaround
 
-        Level (int): 
-            depth within the simulation.  
+        Level (int):
+            depth within the simulation.
         Simulation_id(int):
-            which simulation this refers to. 
+            which simulation this refers to.
         message(str):
-            the message to be logged 
+            the message to be logged
         session(Session):
             the sqlAlchemy database session to store the report
 
@@ -63,25 +91,32 @@ def report(level: int, simulation_id: int, message: str, session: Session):
         case 3:
             colour = Fore.BLUE
         case 4:
-            colour= Fore.LIGHTRED_EX
+            colour = Fore.LIGHTRED_EX
         case 5:
-            colour=Fore.LIGHTMAGENTA_EX
+            colour = Fore.LIGHTMAGENTA_EX
 
     user_message = " " * level + f"{message}"
-    log_message = " " * level+colour + message + Fore.WHITE
+    log_message = " " * level + colour + message + Fore.WHITE
     logging.debug(log_message)
 
     # Get the last trace record that was added
-    lastRecord: Trace =session.query(Trace).where(Trace.simulation_id==simulation_id).order_by(Trace.id.desc()).first()
+    lastRecord: Trace = (
+        session.query(Trace)
+        .where(Trace.simulation_id == simulation_id)
+        .order_by(Trace.id.desc())
+        .first()
+    )
     if lastRecord is not None:
-    # print(f"The id of the last Trace record was {lastRecord.id} and its level was {lastRecord.level}")
-        if lastRecord.level - level >1:
-            logging.warning(f"A subitem was not closed. Last record had level {lastRecord.level} and this trace entry has level {level}")
+        # print(f"The id of the last Trace record was {lastRecord.id} and its level was {lastRecord.level}")
+        if lastRecord.level - level > 1:
+            logging.warning(
+                f"A subitem was not closed. Last record had level {lastRecord.level} and this trace entry has level {level}"
+            )
             logging.warning(f"The last record said {lastRecord.message}")
 
             gapentry = Trace(
                 simulation_id=simulation_id,
-                level=lastRecord.level-1,
+                level=lastRecord.level - 1,
                 time_stamp=1,
                 message=f"CORRECTION to Minor API error. Previous level was {lastRecord.level} and this entry was {level}. Please tell the developer",
             )
@@ -95,4 +130,4 @@ def report(level: int, simulation_id: int, message: str, session: Session):
         message=user_message,
     )
     session.add(entry)
-    session.commit() # TODO ideally we should not commit every time a new report is made...
+    session.commit()  # TODO ideally we should not commit every time a new report is made...
