@@ -50,9 +50,9 @@ class Trace(Base):
     id = Column(Integer, primary_key=True, nullable=False)
     simulation_id = Column(Integer)
     time_stamp = Column(Integer)
-    username = Column(String, nullable=True)
+    username = Column(String(50), nullable=True)
     level = Column(Integer)
-    message = Column(String)
+    message = Column(String(200))
 
 
 # Logs both to the console and
