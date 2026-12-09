@@ -11,7 +11,7 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 
 # DATABASE_URL = "mysql+pymysql://root:insecure@127.0.0.1:3306/fastapi"
 # 💡 Update this string to link your code directly to your fresh Postgres database sandbox:
-DATABASE_URL = "postgresql://admin:insecure@127.0.0.1:5432/simulation"
+# DATABASE_URL = "postgresql://admin:insecure@127.0.0.1:5432/simulation"
 
 
 engine = create_engine(
