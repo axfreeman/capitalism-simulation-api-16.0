@@ -1,0 +1,22 @@
+[
+  {
+    "id": 28,
+    "simulation_id": 4,
+    "name": "Capitalists",
+    "image_name": "",
+    "population": 1500,
+    "consumption_ratio": 1.0,
+    "revenue": 1250.0,
+    "assets": 0.0
+  },
+  {
+    "id": 29,
+    "simulation_id": 4,
+    "name": "Workers",
+    "image_name": "",
+    "population": 3500,
+    "consumption_ratio": 0.5,
+    "revenue": 0.0,
+    "assets": 0.0
+  }
+]

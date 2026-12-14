@@ -1,0 +1,44 @@
+[
+    {
+    "id": 14,
+    "name": "Consumption Goods",
+    "short_name": "DII",
+    "image_name": "",
+    "simulation_id": 6,
+    "output_scale": 200,
+    "output_growth_rate": 0,
+    "initial_capital": 0.0,
+    "work_in_progress": 0.0,
+    "current_capital": 0.0,
+    "profit": 0.0,
+    "profit_rate": 0.0
+  },
+  {
+    "id": 15,
+    "name": "Raw Materials",
+    "short_name": "DIa",
+    "image_name": "",
+    "simulation_id": 6,
+    "output_scale": 500,
+    "output_growth_rate": 0,
+    "initial_capital": 0.0,
+    "work_in_progress": 0.0,
+    "current_capital": 0.0,
+    "profit": 0.0,
+    "profit_rate": 0.0
+  },
+  {
+    "id": 16,
+    "name": "Fixed Capital",
+    "short_name": "DIb",
+    "image_name": "",
+    "simulation_id": 6,
+    "output_scale": 500,
+    "output_growth_rate": 0,
+    "initial_capital": 0.0,
+    "work_in_progress": 0.0,
+    "current_capital": 0.0,
+    "profit": 0.0,
+    "profit_rate": 0.0
+  }
+ ]

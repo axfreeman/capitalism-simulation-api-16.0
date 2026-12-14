@@ -1,0 +1,80 @@
+[
+  {
+    "id": 15,
+    "class_id": 22,
+    "simulation_id": 2,
+    "commodity_id": 5,
+    "usage_type": "Consumption",
+    "size": 0,
+    "value": 0,
+    "price": 0,
+    "demand": 0,
+    "requirement": 1,
+    "name": "Capitalists.Consumption.Consumption.(id_15)(sim_2)"
+  },
+  {
+    "id": 16,
+    "class_id": 22,
+    "simulation_id": 2,
+    "commodity_id": 8,
+    "usage_type": "Money",
+    "size": 1500,
+    "value": 1500,
+    "price": 1500,
+    "demand": 0,
+    "requirement": 0,
+    "name": "Capitalists.Money.Money.(id_16)(sim_2)"
+  },
+  {
+    "id": 28,
+    "class_id": 22,
+    "simulation_id": 2,
+    "commodity_id": 38,
+    "usage_type": "Sales",
+    "size": 0,
+    "value": 0,
+    "price": 0,
+    "demand": 0,
+    "requirement": 0,
+    "name": "Capitalists.Sales.Capital Services.(id_28)(sim_2)"
+  },
+  {
+    "id": 25,
+    "class_id": 23,
+    "simulation_id": 2,
+    "commodity_id": 5,
+    "usage_type": "Consumption",
+    "size": 0,
+    "value": 0,
+    "price": 0,
+    "demand": 0,
+    "requirement": 0.5,
+    "name": "Workers.Consumption.Consumption.(id_25)(sim_2)"
+  },
+  {
+    "id": 26,
+    "class_id": 23,
+    "simulation_id": 2,
+    "commodity_id": 8,
+    "usage_type": "Money",
+    "size": 1500,
+    "value": 1500,
+    "price": 1500,
+    "demand": 0,
+    "requirement": 0,
+    "name": "Workers.Money.Money.(id_26)(sim_2)"
+  },
+  {
+    "id": 27,
+    "class_id": 23,
+    "simulation_id": 2,
+    "commodity_id": 6,
+    "usage_type": "Sales",
+    "size": 3000,
+    "value": 1500,
+    "price": 1500,
+    "demand": 0,
+    "requirement": 0,
+    "name": "Workers.Sales.Labour Power.(id_27)(sim_2)"
+  }
+]

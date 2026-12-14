@@ -1,0 +1,35 @@
+{
+"sellers": [
+	{
+		"id" : 1,
+		"owner_type" : "Industry",
+		"simulation_id" : 7,
+		"sales_stock_id" : 114,
+		"money_stock_id" : 115,
+		"commodity_id" : 46
+	},
+	{
+		"id" : 2,
+		"owner_type" : "Industry",
+		"simulation_id" : 7,
+		"sales_stock_id" : 119,
+		"money_stock_id" : 116,
+		"commodity_id" : 44
+	},
+	{
+		"id" : 3,
+		"owner_type" : "Class",
+		"simulation_id" : 7,
+		"sales_stock_id" : 119,
+		"money_stock_id" : 118,
+		"commodity_id" : 45
+	},
+	{
+		"id" : 4,
+		"owner_type" : "Class",
+		"simulation_id" : 7,
+		"sales_stock_id" : 120,
+		"money_stock_id" : 116,
+		"commodity_id" : 48
+	}
+]}

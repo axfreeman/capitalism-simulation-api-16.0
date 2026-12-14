@@ -1,0 +1,11 @@
+{
+"users": [
+	{
+		"username" : "admin",
+		"password" : null,
+		"current_simulation_id" : 0,
+		"api_key" : "adminkey",
+		"is_locked" : 1,
+		"role" : "admin"
+	}
+]}

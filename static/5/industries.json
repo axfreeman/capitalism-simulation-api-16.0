@@ -1,0 +1,32 @@
+[
+	{
+		"id" : 12,
+		"simulation_id" : 5,
+		"name" : "Department I",
+    "short_name": "DI",
+    "image_name": "",
+		"output_scale" : 12000.0,
+		"output_growth_rate" : 0.0,
+		"initial_capital" : 0.0,
+		"work_in_progress" : 0.0,
+		"current_capital" : 0.0,
+		"profit" : 0.0,
+		"profit_rate" : 0.0,
+		"successor_id" : null
+	},
+	{
+		"id" : 13,
+		"simulation_id" : 5,
+		"name" : "Department II",
+    "short_name": "DII",
+    "image_name": "",
+		"output_scale" : 12000.0,
+		"output_growth_rate" : 0.0,
+		"initial_capital" : 0.0,
+		"work_in_progress" : 0.0,
+		"current_capital" : 0.0,
+		"profit" : 0.0,
+		"profit_rate" : 0.0,
+		"successor_id" : null
+	}
+]
