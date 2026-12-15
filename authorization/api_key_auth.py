@@ -1,3 +1,7 @@
+# TODO this file should be renamed to api_key_auth.py or similar, since it is not handling login, but rather authorization via api keys.
+# TODO it should also not in the same folder as config.py, since it is not a configuration file.
+# TODO config.py  should be moved to its own folder
+
 from fastapi import Depends, HTTPException, Security, logger
 from fastapi.security import APIKeyHeader
 from sqlalchemy.orm import Session

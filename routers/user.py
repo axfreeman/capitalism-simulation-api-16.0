@@ -12,7 +12,7 @@ from actions.utils import (
     revalue_commodities,
     revalue_stocks,
 )
-from authorization.auth import get_api_key
+from authorization.api_key_auth import get_api_key
 from models.models import (
     Class_stock,
     Commodity,

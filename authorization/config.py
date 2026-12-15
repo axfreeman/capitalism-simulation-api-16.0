@@ -1,3 +1,4 @@
+# TODO this file should be removed to either the top level or a config folder
 import os
 from dotenv import load_dotenv  # 💡 MUST BE IMPORTED
 
