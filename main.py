@@ -11,6 +11,7 @@ from routers import (
     actions,
     commodity,
     simulation,
+    transfer,
     user,
     admin,
     industry,
@@ -69,5 +70,6 @@ app.include_router(simulation.router)
 app.include_router(stocks.router)
 app.include_router(templates.router)
 app.include_router(trace.router)
+app.include_router(transfer.router)
 
 # app.include_router(tests.router)

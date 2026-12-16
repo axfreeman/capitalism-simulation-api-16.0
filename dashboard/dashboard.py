@@ -19,20 +19,27 @@ class UserAdmin(ModelView, model=User):
 
 
 class SimulationAdmin(ModelView, model=Simulation):
+    __tablename__ = "simulations"
     name_plural = "Simulations"
+    column_list = [
+        Simulation.id,
+        Simulation.name,
+        Simulation.username,
+        Simulation.state,
+    ]
     column_searchable_list = [Simulation.name, Simulation.username]
     can_delete = True
 
 
 class CommodityAdmin(ModelView, model=Commodity):
     name_plural = "Commodities"
-    column_searchable_list = [Commodity.name]
+    column_searchable_list = [Commodity.name, Simulation.name]
     can_delete = True
 
 
 class IndustryAdmin(ModelView, model=Industry):
     name_plural = "Industries"
-    column_searchable_list = [Industry.name]
+    column_searchable_list = [Industry.name, Simulation.name]
     can_delete = True
 
 

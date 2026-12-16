@@ -72,6 +72,9 @@ class Simulation(Base):
         self.state = state
         session.commit()
 
+    def __str__(self):
+        return f"{self.name} (ID: {self.id})"  # Or simply: return self.name
+
 
 class User(Base):
     """
@@ -410,6 +413,9 @@ class Commodity(Base):
 
         session.commit()
 
+    def __str__(self):
+        return f"{self.name} (ID: {self.id})"  # Or simply: return self.name
+
 
 class Industry(Base):
     """Each Industry is a basic productive unit.
@@ -466,6 +472,8 @@ class Industry(Base):
     profit = Column(Float)
     profit_rate = Column(Float)
     successor_id = Column(Integer, nullable=True)  # Helper column to use when cloning
+
+    simulation_name = relationship("Simulation")
 
     def unit_cost(self, session: Session) -> float:
         """Calculate the cost of producing a single unit of output."""
@@ -553,6 +561,9 @@ class Industry(Base):
                 return stock
         return None
 
+    def __str__(self):
+        return f"{self.name} (ID: {self.id})"  # Or simply: return self.name
+
 
 class SocialClass(Base):
     __tablename__ = "social_classes"
@@ -569,6 +580,8 @@ class SocialClass(Base):
     assets = Column(Float)
     successor_id = Column(Integer, nullable=True)  # Helper column to use when cloning
 
+    simulation_name = relationship("Simulation")
+
     def simulation(self, session) -> Simulation:
         return session.get_one(Simulation, self.simulation_id)
 
@@ -582,6 +595,9 @@ class SocialClass(Base):
 
     def consumption_stocks(self, session):
         return get_class_consumption_stocks(self, session)
+
+    def __str__(self):
+        return f"{self.name} (ID: {self.id})"  # Or simply: return self.name
 
 
 class Industry_stock(Base):
@@ -702,6 +718,9 @@ class Industry_stock(Base):
         self.price = self.size * self.commodity(session).unit_value
         self.value = self.size * self.commodity(session).unit_price
 
+    def __str__(self):
+        return f"{self.name} (ID: {self.id})"  # Or simply: return self.name
+
 
 class Class_stock(Base):
     """Stocks are produced, consumed, and traded in a
@@ -816,6 +835,9 @@ class Class_stock(Base):
         self.size += amount
         self.price = self.size * self.commodity(db).unit_value
         self.value = self.size * self.commodity(db).unit_price
+
+    def __str__(self):
+        return f"{self.name} (ID: {self.id})"  # Or simply: return self.name
 
 
 class Buyer(Base):
