@@ -1,4 +1,5 @@
 from typing import List
+import os
 from fastapi import Depends, APIRouter, HTTPException, Security, status
 from sqlalchemy.orm import Session
 from database.database import get_session
@@ -197,15 +198,28 @@ def get_json(
     clear_table(
         session, Trace, 1
     )  # This should be done first, to ensure the Trace table includes what follows
-    clear_table(session, Simulation, 1)
-    clear_table(session, SocialClass, 1)
-    clear_table(session, Commodity, 1)
-    clear_table(session, Industry, 1)
+
+    clear_table(session, Trace, 1)
     clear_table(session, Industry_stock, 1)
     clear_table(session, Class_stock, 1)
+    clear_table(session, Industry, 1)
+    clear_table(session, Commodity, 1)
+    clear_table(session, SocialClass, 1)
+
+    # 2. Delete parent tables last because postgres will not allow deletion of parent tables if child tables still exist
+    clear_table(session, Simulation, 1)
     clear_table(session, User, 1)
 
-    for i in range(1, 9):  # Load the tables for each simulation from the static folder
+    # Create the admin user again after clearing the User table
+    admin_user = User(
+        username="admin",
+        password=os.getenv("ADMIN_PASSWORD_HASH"),  # match your User model field name
+        api_key=os.getenv("ADMIN_API_KEY"),
+    )
+    session.add(admin_user)
+    session.commit()
+
+    for i in range(1, 7):  # Load the tables for each simulation from the static folder
         print("Loading table", i)
         load_table(session, Simulation, f"static/{i}/simulations.json", True, 1)
         load_table(session, SocialClass, f"static/{i}/classes.json", True, 1)
@@ -213,9 +227,6 @@ def get_json(
         load_table(session, Industry, f"static/{i}/industries.json", True, 1)
         load_table(session, Class_stock, f"static/{i}/class_stocks.json", True, 1)
         load_table(session, Industry_stock, f"static/{i}/industry_stocks.json", True, 1)
-
-    # Load the user table - probably not needed, but useful for testing and debugging. The user table is not simulation-specific, so we load it from a single file.
-    load_table(session, User, "static/users.json", True, 1)
 
     return {"message": f"Database Reloaded", "statusCode": status.HTTP_200_OK}
 
