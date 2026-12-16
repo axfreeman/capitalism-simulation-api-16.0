@@ -176,7 +176,9 @@ def investHandler(
 
 
 @router.get("/reset", response_model=ServerMessage)
-def get_json(session: Session = Depends(get_session)) -> ServerMessage:
+def get_json(
+    session: Session = Depends(get_session), current_user: User = Depends(get_api_key)
+) -> ServerMessage:
     """
     Reloads all tables in the simulation from json fixtures.
 
@@ -184,6 +186,13 @@ def get_json(session: Session = Depends(get_session)) -> ServerMessage:
         Should only be available to admin since it reinitialises everything.
         If 'reload' is false in the call to reload_table, does not re-initialise
     """
+    # current_user = session.query(User).filter(User.api_key == api_key).first()
+    if not current_user or current_user.username != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin privileges required to reset the database.",
+        )
+
     report(1, 0, "RESETTING ENTIRE DATABASE", session)
     clear_table(
         session, Trace, 1
@@ -196,7 +205,7 @@ def get_json(session: Session = Depends(get_session)) -> ServerMessage:
     clear_table(session, Class_stock, 1)
     clear_table(session, User, 1)
 
-    for i in range(1, 7):
+    for i in range(1, 9):  # Load the tables for each simulation from the static folder
         print("Loading table", i)
         load_table(session, Simulation, f"static/{i}/simulations.json", True, 1)
         load_table(session, SocialClass, f"static/{i}/classes.json", True, 1)
@@ -205,6 +214,7 @@ def get_json(session: Session = Depends(get_session)) -> ServerMessage:
         load_table(session, Class_stock, f"static/{i}/class_stocks.json", True, 1)
         load_table(session, Industry_stock, f"static/{i}/industry_stocks.json", True, 1)
 
+    # Load the user table - probably not needed, but useful for testing and debugging. The user table is not simulation-specific, so we load it from a single file.
     load_table(session, User, "static/users.json", True, 1)
 
     return {"message": f"Database Reloaded", "statusCode": status.HTTP_200_OK}
