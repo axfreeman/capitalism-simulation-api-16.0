@@ -27,9 +27,9 @@ ADMIN_API_KEY=your_admin_api_key
 
 ```
 
-A sample .env file is provided in .env.example
+A sample `.env` file is provided in `.env.example`
 
-create .env in the root directory and copy .env.example into it. Then edit to contain your own parameters
+create `.env` in the root directory and copy `.env.example` into it. Then edit to contain your own parameters
 
 Guidelines:
 
@@ -50,7 +50,7 @@ Guidelines:
 
 ## Seeding the database
 
-The file 'templates_seed.json' contains six standard templates. The first four have been provisionally tested. Still working on the last two. To load the templates, a standalone CLI command is provided in the *scripts* folder. It is called *seed_templates.py*.
+The file `templates_seed.json` contains six standard templates. The first four have been provisionally tested. Still working on the last two. To load the templates, a standalone CLI command is provided in the `scripts` folder. It is called `seed_templates.py`
 
 To run it, use the following command from the command line:
 
