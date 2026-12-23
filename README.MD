@@ -25,16 +25,32 @@ DATABASE_URL=postgresql://admin:your_password@127.0.0.1:5432/simulation
 ADMIN_PASSWORD_HASH='$2b$12$your_bcrypt_hash_here'
 ADMIN_API_KEY=your_admin_api_key
 
-Runs with:
-
 ```
 
-# 1. Generate a bcrypt hash for your chosen admin password
-python3 -c "import bcrypt; print(bcrypt.hashpw(b'CHANGE_ME', bcrypt.gensalt()).decode())"
+A sample .env file is provided in .env.example
 
-# 2. Generate a random API key
+create .env in the root directory and copy .env.example into it. Then edit to contain your own parameters
+
+Guidelines:
+
+## SECRET_KEY (64 hex chars)
 python3 -c "import secrets; print(secrets.token_hex(32))"
 
+## ADMIN_PASSWORD_HASH (keep single quotes around it in .env!)
+python3 -c "import bcrypt; print(bcrypt.hashpw(b'CHANGE_ME', bcrypt.gensalt()).decode())"
 
-bash
+## API_KEY and ADMIN_API_KEY
+python3 -c "import secrets; print(secrets.token_hex(16))"
+
+## Seeding the database
+
+The file 'templates_seed.json' contains six standard templates. The first four have been provisionally tested. Still working on the last two. To load the templates, a standalone CLI command is provided in the *scripts* folder. It is called *seed_templates.py*.
+
+To run it, use the following command from the command line:
+
+```
+python3 -m scripts.seed_templates seed
+```
+
+## start with the command below
 uvicorn main:app --host 0.0.0.0 --port 8000
