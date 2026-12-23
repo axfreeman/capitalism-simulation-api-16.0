@@ -34,13 +34,19 @@ create .env in the root directory and copy .env.example into it. Then edit to co
 Guidelines:
 
 ## SECRET_KEY (64 hex chars)
+```
  python3 -c "import secrets; print(secrets.token_hex(32))"
+```
 
 ## ADMIN_PASSWORD_HASH (keep single quotes around it in .env!)
+```
  python3 -c "import bcrypt; print(bcrypt.hashpw(b'CHANGE_ME', bcrypt.gensalt()).decode())"
+```
 
 ## API_KEY and ADMIN_API_KEY
+```
  python3 -c "import secrets; print(secrets.token_hex(16))"
+```
 
 ## Seeding the database
 
